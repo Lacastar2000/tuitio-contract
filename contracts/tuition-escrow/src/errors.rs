@@ -36,18 +36,14 @@ pub enum EscrowError {
     Overflow = 15,
     /// A term is attested or disputed, so the grant cannot be cancelled yet.
     SettlementInFlight = 16,
-    /// The configured dispute window was zero.
+    /// The configured dispute window was zero or outside the allowed range.
     InvalidDisputeWindow = 17,
-    /// More grants were passed to `sweep` than one transaction can settle.
+    /// A batch operation received more grant ids than it supports.
     BatchTooLarge = 18,
-    /// An emergency recovery is already pending for this grant.
-    RecoveryAlreadyPending = 19,
-    /// No emergency recovery is pending for this grant.
-    NoPendingRecovery = 20,
-    /// The emergency recovery timelock has not yet elapsed.
-    RecoveryTimelockActive = 21,
-    /// The recovery recipient is invalid (for example, the escrow contract itself).
-    InvalidRecipient = 22,
-    /// The caller is not permitted to perform this action.
-    Unauthorized = 23,
+    /// An evidence hash was empty or exceeded `MAX_EVIDENCE_HASH_LEN`.
+    InvalidEvidenceHash = 19,
+    /// No template exists under the supplied id.
+    TemplateNotFound = 20,
+    /// The configured maximum batch size was zero or above the allowed ceiling.
+    InvalidBatchSize = 21,
 }
